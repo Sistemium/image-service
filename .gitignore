@@ -1,0 +1,12 @@
+node_modules
+.DS_Store
+server/config/*
+!server/config/config.example.json
+uploads
+server/src/logs
+bower_components
+coverage.html
+.idea/
+.vscode/
+dist
+.claude/

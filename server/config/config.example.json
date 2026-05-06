@@ -1,0 +1,46 @@
+{
+  "imageInfo": {
+    "smallImage": {
+      "width": 800,
+      "height": 800,
+      "suffix": "small"
+    },
+    "largeImage": {
+      "width": 2900,
+      "height": 2900,
+      "suffix": "large"
+    },
+    "thumbnail": {
+      "width": 200,
+      "height": 200,
+      "quality": 100,
+      "suffix": "thumbnail"
+    },
+    "original": {
+      "name": "original",
+      "extension": "png"
+    }
+  },
+  "format": "png",
+  "rawFile": {
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+    "application/pdf": "pdf",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "xlsx",
+    "application/vnd.ms-excel": "xls"
+  },
+  "contentTypeFor": {
+    "heif": "image/heif",
+    "webp": "image/webp",
+    "jpeg": "image/jpeg",
+    "jpg": "image/jpeg",
+    "png": "image/png"
+  },
+  "picturesInfoFileName": "picturesInfo.json",
+  "uploadFolderPath": "../uploads",
+  "s3": {
+    "Bucket": "your-bucket-name",
+    "Domain": "https://s3-eu-west-1.amazonaws.com/"
+  },
+  "applicationPort": 8088,
+  "auth-none": {}
+}
