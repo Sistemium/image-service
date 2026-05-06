@@ -8,7 +8,7 @@ import multer from 'multer';
 import debug from 'debug';
 
 import auth from './validation/auth';
-import multerConfig from '../config/multer-config';
+import multerConfig from './multer-config';
 import processRequest from './process-request';
 import logErrors from './log-errors';
 import getImageByUrl from './imageByUrl/get-image-by-url';
