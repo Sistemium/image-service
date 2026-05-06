@@ -28,7 +28,7 @@ export default async function putOriginalImageToS3(
   const { image, dataForUrlFormation: urlData, raw, filename } = options;
   const name = raw ? `file.${raw.ext}` : `${options.key}.${options.extension}`;
   const key = `${urlData.folder}/${urlData.checksum}/${name}`;
-  const fileInfo = raw ? null : getFileInfo(image.path);
+  const fileInfo = raw ? null : await getFileInfo(image.path);
 
   await s3.send(
     new PutObjectCommand({

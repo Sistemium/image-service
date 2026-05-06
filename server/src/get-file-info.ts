@@ -1,7 +1,8 @@
-import { readFileSync } from 'node:fs';
-import imageSize from 'image-size';
+import sharp from 'sharp';
 
-export default function getFileInfo(filePath: string): { width: number; height: number } {
-  const r = imageSize(readFileSync(filePath));
-  return { width: r.width ?? 0, height: r.height ?? 0 };
+export default async function getFileInfo(
+  filePath: string,
+): Promise<{ width: number; height: number }> {
+  const md = await sharp(filePath).metadata();
+  return { width: md.width ?? 0, height: md.height ?? 0 };
 }
