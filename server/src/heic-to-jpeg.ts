@@ -1,29 +1,28 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, basename, extname, join } from 'node:path';
 import debug from 'debug';
 
-const exec = promisify(execFile);
+// heic-convert ships no types and pulls libheif via WASM (libheif-js).
+// Works on iPhone HDR HEIC where the apt'd libheif 1.12 on Ubuntu 22.04
+// chokes ("Metadata not correctly assigned to image"). Slightly slower
+// than native, but acceptable for typical photo sizes.
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const convert: (opts: {
+  buffer: Buffer;
+  format: 'JPEG' | 'PNG';
+  quality?: number;
+}) => Promise<ArrayBuffer> = require('heic-convert');
+
 const log = debug('stm:ims:heic-to-jpeg');
 
-/**
- * Convert a HEIC/HEIF file to JPEG using the system `heif-convert` binary.
- *
- * The bundled libvips/libheif inside sharp's prebuilt does not include the
- * libde265 HEVC decoder (HEVC is patent-encumbered). The `heif-convert`
- * CLI from the `libheif-examples` apt package, paired with
- * `libheif-plugin-libde265`, decodes HEVC-encoded HEIC produced by iPhones.
- *
- * Returns the path to the produced JPEG. The caller is responsible for
- * cleanup of both files (the existing pipeline removes the upload folder
- * at end of request).
- */
 export default async function heicToJpeg(inputPath: string): Promise<string> {
   const outputPath = join(
     dirname(inputPath),
     `${basename(inputPath, extname(inputPath))}.jpg`,
   );
   log('converting %s -> %s', inputPath, outputPath);
-  await exec('heif-convert', ['-q', '95', inputPath, outputPath]);
+  const input = await readFile(inputPath);
+  const output = await convert({ buffer: input, format: 'JPEG', quality: 0.95 });
+  await writeFile(outputPath, Buffer.from(output));
   return outputPath;
 }

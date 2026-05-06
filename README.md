@@ -6,7 +6,7 @@ HTTP service that resizes uploaded images into configured variants (small / larg
 
 - Node ≥ 22 (see `.nvmrc`)
 - A writable scratch directory at `config.uploadFolderPath` (default `../uploads` relative to the source)
-- For HEIC support: system `heif-convert` (apt: `libheif-examples`) plus the libde265 HEVC plugin (apt: `libheif-plugin-libde265`, `libde265-0`). Sharp's prebuilt libheif decodes AVIF but not HEVC due to patent constraints, so iPhone-style HEIC is pre-converted to JPEG via the system tool before reaching sharp.
+- HEIC support is built in via the npm `heic-convert` package (libheif-js / WASM). No system libheif/ffmpeg required; sharp's prebuilt libheif lacks the libde265 HEVC plugin (patent-encumbered) and is not used for HEIC decode.
 
 ## Configuration
 
