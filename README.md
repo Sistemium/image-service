@@ -16,7 +16,7 @@ Notable fields:
 
 - `imageInfo` — map of variants. `original` plus any number of resize keys with `width`/`height`/`suffix`. Adding a key here adds a resize target — no code change needed.
 - `format` — output format for resized variants (e.g. `"png"`).
-- `contentTypeFor` — MIME lookup keyed by sharp's detected format string. Includes `heif` for HEIC support via sharp 0.34+.
+- `contentTypeFor` — MIME lookup keyed by sharp's detected format string. The `heif` entry lets HEIC files pass format validation; the actual decode happens in `heic-to-jpeg.ts` via the npm `heic-convert` package (WASM libheif), which produces a JPEG that the rest of the pipeline treats as the source.
 - `rawFile` — `mime → ext` map for non-image passthrough types (pdf / docx / xlsx / xls).
 - `s3.Bucket`, `s3.Domain` — destination bucket and its public URL prefix.
 - `applicationPort` — HTTP listen port (default 8088).
